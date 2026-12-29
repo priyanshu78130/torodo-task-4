@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local payment sandbox - Khelbaadi Turfs</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top"><p class="brand">Local payment sandbox <span>(pretend payments only)</span></p></header>
+  <main>
+    <h1>Test payment</h1>
+    <p id="summary" class="status">Loading payment…</p>
+    <p>This page uses no real money and does not ask for card or account details.</p>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="error" class="error" role="alert"></p>
+    <div class="actions">
+      <button id="pay-now" type="button">Pay now</button>
+      <button id="cancel" type="button">Cancel</button>
+      <a href="/">Back to bookings</a>
+    </div>
+  </main>
+  <script type="module" src="/sandbox.js"></script>
+</body>
+</html>

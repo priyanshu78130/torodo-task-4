@@ -5,13 +5,13 @@ import { fileURLToPath } from 'node:url';
 import { openDb } from './db.js';
 import { ApiError, Router, sendJson, serveStatic } from './http.js';
 import { registerRoutes } from './routes.js';
+import { DEFAULT_PAYMENT_WEBHOOK_SECRET } from './payments.js';
 
 const PUBLIC_DIR = fileURLToPath(new URL('../public/', import.meta.url));
 
-export function createApp({ dbPath = ':memory:' } = {}) {
+export function createApp({ dbPath = ':memory:', paymentSecret = process.env.PAYMENT_WEBHOOK_SECRET || DEFAULT_PAYMENT_WEBHOOK_SECRET } = {}) {
   const db = openDb(dbPath);
   const router = new Router();
-  registerRoutes(router);
 
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
@@ -41,6 +41,8 @@ export function createApp({ dbPath = ':memory:' } = {}) {
       }
     }
   });
+
+  registerRoutes(router, { server, paymentSecret });
 
   return { server, db };
 }

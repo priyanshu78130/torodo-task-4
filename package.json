@@ -1,9 +1,9 @@
 {
-  "name": "khelbaadi-slot-booking",
-  "version": "0.1.0",
+  "name": "khelbaadi-payments-webhooks-refunds",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Slot booking API and booking page for Khelbaadi Turfs (fictional). Torodo Full Stack Development, Task 2.",
+  "description": "Local sandbox payments, signed webhooks and bounded refunds for Khelbaadi Turfs (fictional). Torodo Task 4.",
   "engines": {
     "node": ">=22.13"
   },

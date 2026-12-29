@@ -27,6 +27,16 @@ export function sendJson(res, status, body) {
 }
 
 export async function readJson(req, limitBytes = 16 * 1024) {
+  const bytes = await readRaw(req, limitBytes);
+  if (bytes.length === 0) return undefined;
+  try {
+    return JSON.parse(bytes.toString('utf8'));
+  } catch {
+    throw new ApiError(400, 'INVALID_INPUT', 'The request body must be valid JSON.');
+  }
+}
+
+export async function readRaw(req, limitBytes = 16 * 1024) {
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
@@ -34,12 +44,7 @@ export async function readJson(req, limitBytes = 16 * 1024) {
     if (size > limitBytes) throw new ApiError(413, 'BODY_TOO_LARGE', 'The request body is too large.');
     chunks.push(chunk);
   }
-  if (size === 0) return undefined;
-  try {
-    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  } catch {
-    throw new ApiError(400, 'INVALID_INPUT', 'The request body must be valid JSON.');
-  }
+  return Buffer.concat(chunks);
 }
 
 export class Router {

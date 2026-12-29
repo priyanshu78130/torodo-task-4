@@ -8,7 +8,7 @@ const els = {
   holdError: $('hold-error'), held: $('held'), heldSummary: $('held-summary'), countdown: $('countdown'),
   confirm: $('confirm-btn'), release: $('release-btn'), heldError: $('held-error'),
   booked: $('booked'), bookedSummary: $('booked-summary'), bookingRef: $('booking-ref'), done: $('done-btn'),
-  cancel: $('hold-cancel'),
+  pay: $('pay-btn'), paymentError: $('payment-error'), cancel: $('hold-cancel'),
 };
 
 let current = null; // { slot, holdId, timer }
@@ -126,13 +126,27 @@ els.confirm.addEventListener('click', async () => {
   try {
     const booking = await api('POST', `/api/holds/${current.holdId}/confirm`);
     clearInterval(current.timer);
-    els.bookedSummary.textContent = `${describe(current.slot)}. Paid at the venue: ${formatRupees(booking.amountPaise)}.`;
+    els.bookedSummary.textContent = `${describe(current.slot)}. Amount due: ${formatRupees(booking.amountPaise)}.`;
     els.bookingRef.textContent = booking.bookingRef;
+    els.paymentError.textContent = '';
+    els.pay.disabled = false;
     showPanel('booked');
   } catch (err) {
     els.heldError.textContent = err.message;
   } finally {
     els.confirm.disabled = false;
+  }
+});
+
+els.pay.addEventListener('click', async () => {
+  els.pay.disabled = true;
+  els.paymentError.textContent = '';
+  try {
+    const payment = await api('POST', '/api/payments', { bookingRef: els.bookingRef.textContent });
+    location.assign(payment.sandboxUrl);
+  } catch (err) {
+    els.paymentError.textContent = err.message;
+    els.pay.disabled = false;
   }
 });
 

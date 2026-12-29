@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Office refunds - Khelbaadi Turfs</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top"><p class="brand">Office refunds <span>(local sandbox)</span></p></header>
+  <main>
+    <h1>Refund a payment</h1>
+    <p>Refunds are pretend records only. The app rejects an amount above the remaining paid balance.</p>
+    <form id="refund-form">
+      <label>Payment number <input id="payment-number" required autocomplete="off"></label>
+      <label>Refund amount in rupees <input id="amount" type="number" min="1" step="0.01" required></label>
+      <button type="submit">Refund</button>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="error" class="error" role="alert"></p>
+    <p><a href="/">Back to bookings</a></p>
+  </main>
+  <script type="module" src="/office.js"></script>
+</body>
+</html>
